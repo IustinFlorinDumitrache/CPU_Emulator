@@ -6,9 +6,24 @@ int main()
     static LC3 vm;
     lc3_init(&vm);
 
+    //TESTCASE FOR ADD
+    // vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    // vm.mem[0x3001] = 0x103E; // ADD R0, R0, #-2
+    // vm.mem[0x3002] = 0xF025; // HALT
+
+    //TESTCASE FOR AND
+    // vm.mem[0x3000] = 0x1027; // ADD R0, R0, #7
+    // vm.mem[0x3001] = 0x5023; // AND R0, R0, #3
+    // vm.mem[0x3002] = 0x5020; // AND R0, R0, #0
+    // vm.mem[0x3003] = 0xF025; // HALT
+
+    //TESTCASE FOR NOT 
     vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
-    vm.mem[0x3001] = 0x103E; // ADD R0, R0, #-2
-    vm.mem[0x3002] = 0xF025; // HALT
+    vm.mem[0x3001] = 0x903F; // NOT R0, R0
+    vm.mem[0x3002] = 0x1021; // ADD R0, R0, #1
+    vm.mem[0x3003] = 0xF025; // HALT
+
+
 
     while (lc3_step(&vm)) {
         printf("PC = x%04X, R0 = %d, COND = %d\n",

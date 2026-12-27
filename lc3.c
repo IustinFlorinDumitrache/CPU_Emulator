@@ -36,6 +36,7 @@ int lc3_step(LC3* vm){
 
     switch(op){
         case 0x1:{
+            //ADD
             uint16_t dr = (instr >> 9) & 0x7;
             uint16_t sr1 = (instr >> 6) & 0x7;
             uint16_t bit5 = (instr >> 5) & 0x1;
@@ -48,8 +49,30 @@ int lc3_step(LC3* vm){
             update_flags(vm, dr);
             return 1;
         }
-        case 0xF:
-            return 0; //---
+        case 0x5:{
+            //AND
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t sr1 = (instr >> 6) & 0x7;
+            uint16_t bit5 = (instr >> 5) & 0x1;
+
+            if(bit5){
+                vm->reg[dr] = vm->reg[sr1] & sign_extend(instr & 0x1F, 5);
+            }else{
+                vm->reg[dr] = vm->reg[sr1] & vm->reg[instr & 0x7];
+            }
+            update_flags(vm, dr);
+            return 1;
+        }
+        case 0x9:{
+            //NOT
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t sr1 = (instr >> 6) & 0x7;
+            vm->reg[dr] = ~vm->reg[sr1];
+
+            update_flags(vm, dr);
+            return 1;
+        }
+            
         default:
             return 0;
     }
