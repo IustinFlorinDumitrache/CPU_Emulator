@@ -130,9 +130,24 @@ int lc3_step(LC3* vm){
             return 1;
         }
         case 0xC:{
+            //JMP
             uint16_t baza = (instr >> 6) & 0x7;
             vm->PC = vm->reg[baza];
 
+            return 1;
+        }
+        case 0x4:{
+            //JSR
+            uint16_t bit11 = (instr >> 11) & 0x1;
+            uint16_t intoarcere = vm->PC;
+
+            if(bit11){
+                vm->PC = vm->PC + sign_extend(instr & 0x7FF, 11);
+            }else{
+                uint16_t baza = (instr >> 6) & 0x7;
+                vm->PC = vm->reg[baza];
+            }
+            vm->reg[7] = intoarcere;
             return 1;
         }
             
