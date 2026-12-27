@@ -29,3 +29,28 @@ void update_flags(LC3* vm, uint16_t r){
         vm->COND = FLAG_P;
     }
 }
+
+int lc3_step(LC3* vm){
+    uint16_t instr = lc3_fetch(vm);
+    uint16_t op = (instr >> 12) & 0xF;
+
+    switch(op){
+        case 0x1:{
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t sr1 = (instr >> 6) & 0x7;
+            uint16_t bit5 = (instr >> 5) & 0x1;
+
+            if(bit5){
+                vm->reg[dr] = vm->reg[sr1] + sign_extend(instr & 0x1F, 5);
+            }else{
+                vm->reg[dr] = vm->reg[sr1] + vm->reg[instr & 0x7];
+            }
+            update_flags(vm, dr);
+            return 1;
+        }
+        case 0xF:
+            return 0; //---
+        default:
+            return 0;
+    }
+}

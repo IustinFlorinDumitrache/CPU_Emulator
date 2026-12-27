@@ -5,42 +5,53 @@ int main()
 {
     static LC3 vm;
     lc3_init(&vm);
-    //test data
-    vm.reg[2] = 4;
-    vm.reg[4] = 10;
 
-    //vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
-    //vm.mem[0x3000] = 0x1CA3; // ADD R6, R2, #3
-    //vm.mem[0x3000] = 0x1C84; // ADD R6, R2, #-2
-    vm.mem[0x3000] = 0x1CBE; // ADD R6, R2, #-2
-    uint16_t instr = lc3_fetch(&vm);
-    printf("instr = x%04X, PC = x%04X\n", instr, vm.PC);
+    vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    vm.mem[0x3001] = 0x103E; // ADD R0, R0, #-2
+    vm.mem[0x3002] = 0xF025; // HALT
 
-    //decode
-    uint16_t op = (instr >> 12) & 0xF;
-    uint16_t dr = (instr >> 9) & 0x7;
-    uint16_t sr1 = (instr >> 6) & 0x7;
-    uint16_t sr2 = instr & 0x7;
-    uint16_t bit5 = (instr >> 5) & 0x1;
-    //uint16_t imm5 = instr & 0x1F;
-    uint16_t imm5 = sign_extend(instr & 0x1F, 5);
-
-    printf("op = %d dr = %d sr1 = %d sr2 = %d imm5 = %d \n", op, dr, sr1, sr2, imm5);
-
-    //execute
-
-    if(op == 1){
-        //ADD
-        if(bit5 == 1){
-            vm.reg[dr] = vm.reg[sr1] + imm5;
-        }else{
-            vm.reg[dr] = vm.reg[sr1] + vm.reg[sr2];
-        }
-        update_flags(&vm, dr);
+    while (lc3_step(&vm)) {
+        printf("PC = x%04X, R0 = %d, COND = %d\n",
+               vm.PC, (int16_t)vm.reg[0], vm.COND);
     }
-
-    printf("R%d = %d, COND = %d\n", dr, (int16_t)vm.reg[dr], vm.COND);
     return 0;
+
+    // //test data
+    // vm.reg[2] = 4;
+    // vm.reg[4] = 10;
+
+    // //vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    // //vm.mem[0x3000] = 0x1CA3; // ADD R6, R2, #3
+    // //vm.mem[0x3000] = 0x1C84; // ADD R6, R2, #-2
+    // vm.mem[0x3000] = 0x1CBE; // ADD R6, R2, #-2
+    // uint16_t instr = lc3_fetch(&vm);
+    // printf("instr = x%04X, PC = x%04X\n", instr, vm.PC);
+
+    // //decode
+    // uint16_t op = (instr >> 12) & 0xF;
+    // uint16_t dr = (instr >> 9) & 0x7;
+    // uint16_t sr1 = (instr >> 6) & 0x7;
+    // uint16_t sr2 = instr & 0x7;
+    // uint16_t bit5 = (instr >> 5) & 0x1;
+    // //uint16_t imm5 = instr & 0x1F;
+    // uint16_t imm5 = sign_extend(instr & 0x1F, 5);
+
+    // printf("op = %d dr = %d sr1 = %d sr2 = %d imm5 = %d \n", op, dr, sr1, sr2, imm5);
+
+    // //execute
+
+    // if(op == 1){
+    //     //ADD
+    //     if(bit5 == 1){
+    //         vm.reg[dr] = vm.reg[sr1] + imm5;
+    //     }else{
+    //         vm.reg[dr] = vm.reg[sr1] + vm.reg[sr2];
+    //     }
+    //     update_flags(&vm, dr);
+    // }
+
+    // printf("R%d = %d, COND = %d\n", dr, (int16_t)vm.reg[dr], vm.COND);
+    // return 0;
 }
 
 
