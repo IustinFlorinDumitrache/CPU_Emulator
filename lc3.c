@@ -150,6 +150,24 @@ int lc3_step(LC3* vm){
             vm->reg[7] = intoarcere;
             return 1;
         }
+        case 0xA:{
+            //LDI
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x1FF, 9);
+            uint16_t addr = vm->PC + offset;
+
+            vm->reg[dr] = vm->mem[vm->mem[addr]];
+            update_flags(vm, dr);
+            return 1;
+        }
+        case 0xB:{
+            uint16_t sr = (instr >> 9) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x1FF, 9);
+            uint16_t addr = vm->PC + offset;
+
+            vm->mem[vm->mem[addr]] = vm->reg[sr];
+            return 1;
+        }
             
         default:
             return 0;

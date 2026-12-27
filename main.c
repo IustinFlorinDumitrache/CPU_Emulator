@@ -61,11 +61,19 @@ int main()
     // vm.mem[0x3004] = 0xF025; // HALT
 
     //TESTCASE FOR JSR
-    vm.mem[0x3000] = 0x4802; // JSR x3003
-    vm.mem[0x3001] = 0x1021; // ADD R0, R0, #1   <- aici se întoarce
-    vm.mem[0x3002] = 0xF025; // HALT
-    vm.mem[0x3003] = 0x1025; // ADD R0, R0, #5   <- funcția
-    vm.mem[0x3004] = 0xC1C0; // RET
+    // vm.mem[0x3000] = 0x4802; // JSR x3003
+    // vm.mem[0x3001] = 0x1021; // ADD R0, R0, #1   <- aici se întoarce
+    // vm.mem[0x3002] = 0xF025; // HALT
+    // vm.mem[0x3003] = 0x1025; // ADD R0, R0, #5   <- funcția
+    // vm.mem[0x3004] = 0xC1C0; // RET
+
+    //TESTCASE FOR LDI
+    // vm.mem[0x3000] = 0xA003; // LDI R0, x3004
+    // vm.mem[0x3001] = 0x1021; // ADD R0, R0, #1
+    // vm.mem[0x3002] = 0xB001; // STI R0, x3004
+    // vm.mem[0x3003] = 0xF025; // HALT
+    // vm.mem[0x3004] = 0x4000; // biletul
+    // vm.mem[0x4000] = 10;     // valoarea
 
 
 
@@ -74,6 +82,7 @@ int main()
                vm.PC, (int16_t)vm.reg[0], vm.reg[1], vm.reg[7], vm.COND);
     }
     printf("mem[x3004] = %d \n", vm.mem[0x3004]);
+    printf("mem[x4000] = %d\n", vm.mem[0x4000]);
     printf("mem[x3005] = %d \n", vm.mem[0x3005]);
     return 0;
 
