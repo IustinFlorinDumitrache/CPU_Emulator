@@ -64,7 +64,7 @@ int main()
     // vm.mem[0x3000] = 0x4802; // JSR x3003
     // vm.mem[0x3001] = 0x1021; // ADD R0, R0, #1   <- aici se întoarce
     // vm.mem[0x3002] = 0xF025; // HALT
-    // vm.mem[0x3003] = 0x1025; // ADD R0, R0, #5   <- funcția
+    // vm.mem[0x3003] = 0x1025; // ADD R0, R0, #5   <- functia
     // vm.mem[0x3004] = 0xC1C0; // RET
 
     //TESTCASE FOR LDI
@@ -77,14 +77,30 @@ int main()
 
 
 
-    while (lc3_step(&vm)) {
-        printf("PC = x%04X, R0 = %d, R1 = %04X, R7 = %d, COND = %d\n",
-               vm.PC, (int16_t)vm.reg[0], vm.reg[1], vm.reg[7], vm.COND);
+    // while (lc3_step(&vm)) {
+    //     printf("PC = x%04X, R0 = %d, R1 = %04X, R7 = %d, COND = %d\n",
+    //            vm.PC, (int16_t)vm.reg[0], vm.reg[1], vm.reg[7], vm.COND);
+    // }
+    // printf("mem[x3004] = %d \n", vm.mem[0x3004]);
+    // printf("mem[x4000] = %d\n", vm.mem[0x4000]);
+    // printf("mem[x3005] = %d \n", vm.mem[0x3005]);
+    // return 0;
+
+    vm.mem[0x3000] = 0xE002; // LEA R0, x3003
+    vm.mem[0x3001] = 0xF022; // PUTS
+    vm.mem[0x3002] = 0xF025; // HALT
+
+    const char *text = "Hello World!\n";
+    for(int i = 0; text[i] != '\0'; i++){
+        vm.mem[0x3003 + i] = text[i];
     }
-    printf("mem[x3004] = %d \n", vm.mem[0x3004]);
-    printf("mem[x4000] = %d\n", vm.mem[0x4000]);
-    printf("mem[x3005] = %d \n", vm.mem[0x3005]);
-    return 0;
+
+    while(lc3_step(&vm)){
+    }
+
+
+
+
 
     // //test data
     // vm.reg[2] = 4;

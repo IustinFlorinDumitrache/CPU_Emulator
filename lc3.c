@@ -1,4 +1,5 @@
 #include <string.h>
+#include <stdio.h>
 #include "lc3.h"
 
 void lc3_init(LC3 *vm){
@@ -167,6 +168,40 @@ int lc3_step(LC3* vm){
 
             vm->mem[vm->mem[addr]] = vm->reg[sr];
             return 1;
+        }
+        case 0xF:{
+            //TRAP
+            vm->reg[7] = vm->PC;
+
+            switch(instr & 0xFF){
+                case 0x20:{ //GETC citeste caracter
+                    vm->reg[0] = (uint16_t)getchar();
+                    return 1;
+                }
+                case 0x21:{
+                    //OUT
+                    putchar(vm->reg[0] & 0xFF);
+                    fflush(stdout);
+                    return 1;
+                }
+                case 0x22:{
+                    //PUTS
+                    uint16_t addr = vm->reg[0];
+                    while(vm->mem[addr]){
+                        putchar(vm->mem[addr] & 0xFF);
+                        addr++;
+                    }
+                    fflush(stdout);
+                    return 1;
+                }
+                case 0x25:{
+                    //HALT
+                    return 0;
+                }
+                default:
+                    printf("TRAP NECUNOSCUT: x%02X\n", instr & 0xFF);
+                    return 0;
+            }
         }
             
         default:
