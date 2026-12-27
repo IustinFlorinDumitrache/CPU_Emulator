@@ -24,10 +24,18 @@ int main()
     // vm.mem[0x3003] = 0xF025; // HALT
 
     //TESTCASE FOR BR
-    vm.mem[0x3000] = 0x1023; // ADD R0, R0, #3
-    vm.mem[0x3001] = 0x103F; // ADD R0, R0, #-1
-    vm.mem[0x3002] = 0x03FE; // BRp -2  (sare la x3001)
+    // vm.mem[0x3000] = 0x1023; // ADD R0, R0, #3
+    // vm.mem[0x3001] = 0x103F; // ADD R0, R0, #-1
+    // vm.mem[0x3002] = 0x03FE; // BRp -2  (sare la x3001)
+    // vm.mem[0x3003] = 0xF025; // HALT
+
+    //TESTCASE FOR LD ST
+    vm.mem[0x3000] = 0x2003; // LD R0, x3004
+    vm.mem[0x3001] = 0x1021; // ADD R0, R0, #1
+    vm.mem[0x3002] = 0x3002; // ST R0, x3005
     vm.mem[0x3003] = 0xF025; // HALT
+    vm.mem[0x3004] = 10;     // date
+    vm.mem[0x3005] = 0;      // aici ajunge rezulttul
 
 
 
@@ -35,6 +43,7 @@ int main()
         printf("PC = x%04X, R0 = %d, COND = %d\n",
                vm.PC, (int16_t)vm.reg[0], vm.COND);
     }
+    printf("mem[x3005] = %d \n", vm.mem[0x3005]);
     return 0;
 
     // //test data
