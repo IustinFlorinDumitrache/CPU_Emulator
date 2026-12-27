@@ -72,6 +72,15 @@ int lc3_step(LC3* vm){
             update_flags(vm, dr);
             return 1;
         }
+        case 0x0:{
+            //BR
+            uint16_t nzp = (instr >> 9) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x1FF, 9);
+            if(nzp & vm->COND){
+                vm->PC = vm->PC + offset;
+            }
+            return 1;
+        }
             
         default:
             return 0;

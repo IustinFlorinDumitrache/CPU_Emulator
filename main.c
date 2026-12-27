@@ -18,9 +18,15 @@ int main()
     // vm.mem[0x3003] = 0xF025; // HALT
 
     //TESTCASE FOR NOT 
-    vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
-    vm.mem[0x3001] = 0x903F; // NOT R0, R0
-    vm.mem[0x3002] = 0x1021; // ADD R0, R0, #1
+    // vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    // vm.mem[0x3001] = 0x903F; // NOT R0, R0
+    // vm.mem[0x3002] = 0x1021; // ADD R0, R0, #1
+    // vm.mem[0x3003] = 0xF025; // HALT
+
+    //TESTCASE FOR BR
+    vm.mem[0x3000] = 0x1023; // ADD R0, R0, #3
+    vm.mem[0x3001] = 0x103F; // ADD R0, R0, #-1
+    vm.mem[0x3002] = 0x03FE; // BRp -2  (sare la x3001)
     vm.mem[0x3003] = 0xF025; // HALT
 
 
