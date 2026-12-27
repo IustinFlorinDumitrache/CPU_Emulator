@@ -1,2 +1,4 @@
 This is going to be a simple CPU emulator written in C.
 I will be trying to emulate the Little Computer 3 (or similar with a few modifs) Architecture. And maybe I will try writing a simple assembler later on...
+
+![Triunghiul lui Sierpinski pe LC-3](sierpinski_demo.png)
