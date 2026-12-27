@@ -129,9 +129,21 @@ int lc3_step(LC3* vm){
             vm->mem[(uint16_t)(vm->reg[baza] + offset)] = vm->reg[sr]; 
             return 1;
         }
+        case 0xC:{
+            uint16_t baza = (instr >> 6) & 0x7;
+            vm->PC = vm->reg[baza];
 
+            return 1;
+        }
             
         default:
             return 0;
     }
 }
+
+
+/*
+
+1111 1111 1111 1111
+
+*/
