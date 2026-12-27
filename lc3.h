@@ -25,5 +25,6 @@ typedef struct{
 void lc3_init(LC3 *vm);
 uint16_t lc3_fetch(LC3 *vm);
 uint16_t sign_extend(uint16_t x, int bits);
+void update_flags(LC3* vm, uint16_t r);
 
 #endif

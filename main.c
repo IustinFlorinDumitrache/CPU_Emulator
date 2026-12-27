@@ -36,9 +36,10 @@ int main()
         }else{
             vm.reg[dr] = vm.reg[sr1] + vm.reg[sr2];
         }
+        update_flags(&vm, dr);
     }
 
-    printf("R%d = %d\n", dr, vm.reg[dr]);
+    printf("R%d = %d, COND = %d\n", dr, (int16_t)vm.reg[dr], vm.COND);
     return 0;
 }
 
