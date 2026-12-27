@@ -5,9 +5,59 @@ int main()
 {
     static LC3 vm;
     lc3_init(&vm);
-    vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    //test data
+    vm.reg[2] = 4;
+    vm.reg[4] = 10;
 
+    //vm.mem[0x3000] = 0x1025; // ADD R0, R0, #5
+    //vm.mem[0x3000] = 0x1CA3; // ADD R6, R2, #3
+    //vm.mem[0x3000] = 0x1C84; // ADD R6, R2, #-2
+    vm.mem[0x3000] = 0x1CBE; // ADD R6, R2, #-2
     uint16_t instr = lc3_fetch(&vm);
     printf("instr = x%04X, PC = x%04X\n", instr, vm.PC);
+
+    //decode
+    uint16_t op = (instr >> 12) & 0xF;
+    uint16_t dr = (instr >> 9) & 0x7;
+    uint16_t sr1 = (instr >> 6) & 0x7;
+    uint16_t sr2 = instr & 0x7;
+    uint16_t bit5 = (instr >> 5) & 0x1;
+    //uint16_t imm5 = instr & 0x1F;
+    uint16_t imm5 = sign_extend(instr & 0x1F, 5);
+
+    printf("op = %d dr = %d sr1 = %d sr2 = %d imm5 = %d \n", op, dr, sr1, sr2, imm5);
+
+    //execute
+
+    if(op == 1){
+        //ADD
+        if(bit5 == 1){
+            vm.reg[dr] = vm.reg[sr1] + imm5;
+        }else{
+            vm.reg[dr] = vm.reg[sr1] + vm.reg[sr2];
+        }
+    }
+
+    printf("R%d = %d\n", dr, vm.reg[dr]);
     return 0;
 }
+
+
+
+/*
+0001  110  010  1  00011
+ op   dr   sr1     imm5
+ADD   R6   R2       3
+*/
+
+
+/*
+op = operation code
+dr = destination register
+sr1 = source reg 1
+sr2 = source reg 2
+imm5 = immediate 5 bits number that doesnt come from any regs
+
+op_dr_sr1_sr2(imm5)
+
+*/
