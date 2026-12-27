@@ -67,8 +67,8 @@ int lc3_step(LC3* vm){
             //NOT
             uint16_t dr = (instr >> 9) & 0x7;
             uint16_t sr1 = (instr >> 6) & 0x7;
-            vm->reg[dr] = ~vm->reg[sr1];
 
+            vm->reg[dr] = ~vm->reg[sr1];
             update_flags(vm, dr);
             return 1;
         }
@@ -76,6 +76,7 @@ int lc3_step(LC3* vm){
             //BR
             uint16_t nzp = (instr >> 9) & 0x7;
             uint16_t offset = sign_extend(instr & 0x1FF, 9);
+
             if(nzp & vm->COND){
                 vm->PC = vm->PC + offset;
             }
@@ -98,6 +99,34 @@ int lc3_step(LC3* vm){
             uint16_t addr = vm->PC + offset;
 
             vm->mem[addr] = vm->reg[sr];
+            return 1;
+        }
+        case 0xE:{
+            //LEA
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x1FF, 9);
+
+            vm->reg[dr] = vm->PC + offset;
+            update_flags(vm, dr);
+            return 1;
+        }
+        case 0x6:{
+            //LDR
+            uint16_t dr = (instr >> 9) & 0x7;
+            uint16_t baza = (instr >> 6) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x3F, 6);
+
+            vm->reg[dr] = vm->mem[(uint16_t)(vm->reg[baza] + offset)];
+            update_flags(vm, dr);
+            return 1;
+        }
+        case 0x7:{
+            //STR
+            uint16_t sr = (instr >> 9) & 0x7;
+            uint16_t baza = (instr >> 6) & 0x7;
+            uint16_t offset = sign_extend(instr & 0x3F, 6);
+
+            vm->mem[(uint16_t)(vm->reg[baza] + offset)] = vm->reg[sr]; 
             return 1;
         }
 
