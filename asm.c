@@ -14,5 +14,10 @@ int main(){
     char line = "ADD R1, R2, R3 ;a useless comment";
 
     // filters out the comment 
-    char* c = strchr()
+    char* c = strchr(line, ';');
+    if(c){
+        *c = '\0';
+    }
+
+    //creating the tokens from the parsed line
 }
