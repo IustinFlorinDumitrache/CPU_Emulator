@@ -1,0 +1,4 @@
+ADD R0, R0, #5
+AND R0, R0, #3
+NOT R0, R0
+HALT
