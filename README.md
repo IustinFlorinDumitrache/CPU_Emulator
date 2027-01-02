@@ -3,6 +3,6 @@ I will be trying to emulate the Little Computer 3 (or similar with a few modifs)
 
 I asked Claude to write a program for the LC3 CPU that draws a Sierpinski Triangle!
 The assembler is now implemente* !!
-Next is the assembler!
+
 ![Triunghiul lui Sierpinski pe LC-3](sierpinski_demo.png)
 [More about the LC3 Arch](https://en.wikipedia.org/wiki/Little_Computer_3)
